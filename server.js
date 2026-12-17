@@ -12,12 +12,11 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 function getNotes() {
-    if (!
-        fs.existsSync(notesFiles)) {
+    if (!fs.existsSync(notesFile)) {
         fs.writeFileSync(notesFile, "[]");
     }
-    return
-    JSON.parse(fs.readFileSync(notesFile, "utf8"));
+
+    return JSON.parse(fs.readFileSync(notesFile, "utf8"));
 }
 
 
