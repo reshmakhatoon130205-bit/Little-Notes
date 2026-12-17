@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const notesFile = path.join(__dirname, "notes.json");
 
@@ -12,8 +12,14 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 function getNotes() {
-    return JSON.parse(fs.readFileSync(notesFile, "utf8"));
+    if (!
+        fs.existsSync(notesFiles)) {
+        fs.writeFileSync(notesFile, "[]");
+    }
+    return
+    JSON.parse(fs.readFileSync(notesFile, "utf8"));
 }
+
 
 function saveNotes(notes) {
     fs.writeFileSync(notesFile, JSON.stringify(notes, null, 2));
@@ -81,6 +87,6 @@ app.delete("/api/notes/:id", (req, res) => {
     res.json({ message: "Note deleted successfully" });
 });
 
-app.listen(PORT, () => {
-    console.log(`Little Notes running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(Little Notes running on port ${ PORT });
 });
