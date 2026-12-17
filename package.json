@@ -1,0 +1,13 @@
+{
+    "name": "little-notes",
+    "version": "1.0.0",
+    "description": "Little Notes note-taking application",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "author": "Reshma Khatoon",
+    "dependencies": {
+        "express": "^5.3.0"
+    }
+}
