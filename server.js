@@ -87,5 +87,5 @@ app.delete("/api/notes/:id", (req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-    console.log(Little Notes running on port ${ PORT });
+    console.log('Little Notes running on port ${PORT} ');
 });
